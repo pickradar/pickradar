@@ -1,0 +1,34 @@
+---
+layout: default
+lang: ko
+title: PickRadar 상품 목록
+---
+<style>
+.pickradar-catalog{max-width:740px;margin:0 auto}
+.pickradar-catalog *{box-sizing:border-box}
+.pickradar-notice{margin:0 0 1.25rem;padding:12px 16px;border:1px solid #d5e5db;border-radius:10px;background:#eff7f0;color:#153722}
+.pickradar-card{padding:clamp(16px,5vw,28px);margin:0 0 16px;border:1px solid #d7dfd8;border-radius:16px;background:#fff;color:#203026}
+.pickradar-card h2{margin:.25rem 0 .75rem}
+.pickradar-card .pickradar-buy{display:block;min-height:44px;padding:12px 16px;text-align:center;border-radius:8px;background:#215638;color:#fff;font-weight:650}
+.pickradar-number,.pickradar-details{color:#49584d}
+</style>
+<main class="pickradar-catalog">
+  <p class="pickradar-notice">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <h1>PickRadar 상품 목록</h1>
+  {% assign products = site.data.products | sort: 'number' %}
+  {% for product in products %}
+  <article class="pickradar-card" id="product-{{ product.number | escape }}">
+    <span class="pickradar-number">상품번호 {{ product.number | escape }}</span>
+    <h2>{{ product.name | escape }}</h2>
+    <p>{{ product.description | escape }}</p>
+    {% if product.image_url %}
+    <img src="{{ product.image_url | escape }}" alt="{{ product.name | escape }}" loading="lazy">
+    {% endif %}
+    <p><a href="{{ product.official_url | escape }}">공식 제품 사진과 사양 보기</a></p>
+    <p class="pickradar-details">파트너스 참고가 {{ product.reference_price | escape }}. 가격·재고·배송 조건은 달라질 수 있습니다.</p>
+    <a class="pickradar-buy" href="{{ product.product_url | escape }}" rel="sponsored noopener">쿠팡에서 상품 보기</a>
+  </article>
+  {% endfor %}
+  {% capture existing_home %}{% include_relative README.md %}{% endcapture %}
+  {{ existing_home | markdownify }}
+</main>
