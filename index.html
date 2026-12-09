@@ -15,7 +15,7 @@ title: PickRadar 상품 목록
 <main class="pickradar-catalog">
   <p class="pickradar-notice">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   <h1>PickRadar 상품 목록</h1>
-  {% assign products = site.data.products | sort: 'number' %}
+  {% assign products = site.data.products | where: 'status', 'active' | sort: 'number' %}
   {% for product in products %}
   <article class="pickradar-card" id="product-{{ product.number | escape }}">
     <span class="pickradar-number">상품번호 {{ product.number | escape }}</span>
@@ -24,8 +24,8 @@ title: PickRadar 상품 목록
     {% if product.image_url %}
     <img src="{{ product.image_url | escape }}" alt="{{ product.name | escape }}" loading="lazy">
     {% endif %}
-    <p><a href="{{ product.official_url | escape }}">공식 제품 사진과 사양 보기</a></p>
-    <p class="pickradar-details">파트너스 참고가 {{ product.reference_price | escape }}. 가격·재고·배송 조건은 달라질 수 있습니다.</p>
+    {% if product.official_url %}<p><a href="{{ product.official_url | escape }}">공식 제품 사진과 사양 보기</a></p>{% endif %}
+    <p class="pickradar-details">{% if product.reference_price %}파트너스 참고가 {{ product.reference_price | escape }}. {% endif %}가격·재고·배송 조건은 쿠팡에서 확인하세요.</p>
     <a class="pickradar-buy" href="{{ product.product_url | escape }}" rel="sponsored noopener">쿠팡에서 상품 보기</a>
   </article>
   {% endfor %}

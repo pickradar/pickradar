@@ -1,10 +1,9 @@
 [
   {
-    "number": "001",
-    "name": "필립스 GC-026 블루 보풀제거기",
-    "description": "니트와 의류의 보풀을 제거하는 3중날 보풀제거기입니다. 칼날은 분당 최대 8,800회 회전하며, 제거된 보풀은 분리형 보풀함에 모입니다.",
-    "reference_price": "10,960원",
-    "product_url": "https://link.coupang.com/a/jkCRpfotie",
-    "official_url": "https://www.philips.co.kr/c-p/GC026_00/fabric-shaver"
+    "number": "002",
+    "status": "active",
+    "name": "시홈 모던라이트 SH-WC01 보풀제거기",
+    "description": "옷감 표면의 보풀을 제거하는 화이트 모델입니다. SH-WC01 화이트 사양에 따르면 6중날, USB 충전, 3단계 강도 조절을 지원합니다.",
+    "product_url": "https://link.coupang.com/a/jkJHG75dnN"
   }
 ]
